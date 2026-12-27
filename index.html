@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Number Pos — Panel Web de Licencias</title>
+  <style>
+    :root {
+      --bg: #f4f8fa;
+      --surface: #ffffff;
+      --border: #d5e2e8;
+      --ink: #0f1e26;
+      --muted: #526874;
+      --cyan: #00b4d8;
+      --teal: #14a88b;
+      --teal-dark: #0f8a71;
+      --green: #0f8a5f;
+      --green-bg: #d9f5ea;
+      --red: #c62828;
+      --red-bg: #ffe5e5;
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), var(--teal));
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+    .brand small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .user-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .user-label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .auth-box {
+      max-width: 420px;
+      margin: 56px auto;
+      padding: 28px 24px;
+    }
+    .auth-box h2 {
+      margin: 0 0 6px;
+      text-align: center;
+    }
+    .auth-box .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 22px;
+      text-align: center;
+    }
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--teal);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--teal-dark); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--bg); }
+    .btn-danger {
+      background: transparent;
+      color: var(--red);
+      border-color: #f3c1c1;
+    }
+    .btn-danger:hover:not(:disabled) { background: var(--red-bg); }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .stat-value {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    input[type="text"], input[type="password"], input[type="search"] {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--ink);
+      background: #fff;
+    }
+    input.mono { font-family: var(--mono); }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--cyan);
+      color: #fff;
+      border-color: var(--cyan);
+    }
+    .license-list {
+      display: grid;
+      gap: 12px;
+    }
+    .license-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .license-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .license-holder {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-active { background: var(--green-bg); color: var(--green); }
+    .badge-blocked { background: var(--red-bg); color: var(--red); }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .mono-text {
+      font-family: var(--mono);
+      color: var(--ink);
+      font-weight: 600;
+      word-break: break-all;
+    }
+    .uid-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 13px;
+      word-break: break-all;
+      margin: 12px 0;
+    }
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #edf3f6;
+    }
+    .alert {
+      padding: 12px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+    .alert-error { background: var(--red-bg); color: var(--red); }
+    .alert-ok { background: var(--green-bg); color: var(--green); }
+    .hidden { display: none !important; }
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-badge">NP</div>
+      <div>
+        <h1>Number Pos</h1>
+        <small>Panel Web de Administración de Licencias</small>
+      </div>
+    </div>
+    <div id="userBar" class="user-bar hidden">
+      <span id="userLabel" class="user-label"></span>
+      <button id="signOutBtn" class="btn btn-outline" type="button">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Username & Password Sign-in View -->
+    <section id="authSection" class="card auth-box">
+      <h2>Acceso de Administrador</h2>
+      <p class="subtitle">Ingresa con tu usuario y contraseña para activar o administrar licencias de Number Pos.</p>
+      <form id="loginForm" class="stack">
+        <label>
+          Usuario
+          <input id="usernameInput" type="text" required autocomplete="username"
+                 placeholder="Ej: Anthony0314" maxlength="64" />
+        </label>
+        <label>
+          Contraseña
+          <input id="passwordInput" type="password" required autocomplete="current-password"
+                 placeholder="Ingresa tu contraseña" maxlength="128" />
+        </label>
+        <button id="signInBtn" class="btn btn-primary" type="submit" style="width:100%;">
+          Iniciar sesión
+        </button>
+      </form>
+      <div id="authError" class="alert alert-error hidden"></div>
+    </section>
+
+    <!-- Pending Admin Authorization View -->
+    <section id="restrictedSection" class="card auth-box hidden">
+      <h2>Falta autorizar este usuario</h2>
+      <p id="restrictedText" class="subtitle" style="text-align:left;margin-bottom:8px;">
+        Iniciaste sesión correctamente, pero tu UID aún no está registrado en la colección <strong>admins</strong> de Firestore.
+      </p>
+      <div id="restrictedUidBox" class="uid-box"></div>
+      <div class="stack">
+        <button id="copyUidBtn" class="btn btn-outline" type="button">Copiar UID</button>
+        <button id="retryAdminBtn" class="btn btn-primary" type="button">Ya lo agregué, reintentar</button>
+        <button id="restrictedSignOutBtn" class="btn btn-outline" type="button">Cerrar sesión</button>
+      </div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="dashboardSection" class="hidden">
+      <div class="stats-grid">
+        <div class="stat">
+          <div id="statTotal" class="stat-value">0</div>
+          <div class="stat-label">Total licencias</div>
+        </div>
+        <div class="stat">
+          <div id="statActive" class="stat-value" style="color:var(--green);">0</div>
+          <div class="stat-label">Activas</div>
+        </div>
+        <div class="stat">
+          <div id="statDownloaded" class="stat-value" style="color:var(--teal);">0</div>
+          <div class="stat-label">Descargadas en teléfono</div>
+        </div>
+        <div class="stat">
+          <div id="statBlocked" class="stat-value" style="color:var(--red);">0</div>
+          <div class="stat-label">Bloqueadas</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 4px;font-size:17px;">Generar y Activar Nueva Licencia</h2>
+        <p style="margin:0;color:var(--muted);font-size:13px;">
+          Pega el ID único que el vendedor ve en Ajustes. Luego el vendedor presiona <strong>DESCARGAR LICENCIA</strong> en su teléfono.
+        </p>
+
+        <form id="createLicenseForm">
+          <div class="form-grid">
+            <label>
+              ID del Dispositivo
+              <input id="deviceIdInput" class="mono" type="text" required minlength="8" maxlength="64"
+                     placeholder="Ej: 7a9f21c4e8..." autocomplete="off" />
+            </label>
+            <label>
+              Nombre del Vendedor / Puesto
+              <input id="holderNameInput" type="text" required maxlength="80"
+                     placeholder="Ej: Puesto Centro - Carlos" />
+            </label>
+            <label>
+              Notas (opcional)
+              <input id="notesInput" type="text" maxlength="200"
+                     placeholder="Ej: Pago mensualidad" />
+            </label>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <button id="createBtn" class="btn btn-primary" type="submit">
+              GENERAR Y ACTIVAR LICENCIA
+            </button>
+          </div>
+          <div id="formFeedback" class="alert hidden"></div>
+        </form>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters">
+          <button type="button" class="pill active" data-filter="ALL">Todas</button>
+          <button type="button" class="pill" data-filter="ACTIVA">Activas</button>
+          <button type="button" class="pill" data-filter="BLOQUEADA">Bloqueadas</button>
+        </div>
+        <input id="searchInput" type="search" placeholder="Buscar por nombre, ID o clave..."
+               style="max-width:300px;" />
+      </div>
+
+      <div id="licensesList" class="license-list"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
